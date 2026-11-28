@@ -1,0 +1,44 @@
+name: Validate FOREST CLIMATE
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: node --check antarikfox-forest-climate-card.js
+      - name: HACS validation
+        uses: hacs/action@main
+        with:
+          category: plugin
+
+  release-v280:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish first release if missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v2.8.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release v2.8.0 already exists."
+            exit 0
+          fi
+          gh release create v2.8.0 antarikfox-forest-climate-card.js \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "FOREST CLIMATE v2.8.0" \
+            --notes "First public release. Embedded WebP artwork, animated climate indicators, condensation and pollen effects, seven languages, optional history and a compact default dashboard view. By Antarikfox."
