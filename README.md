@@ -4,7 +4,9 @@
 
 **A living, forest-inspired climate instrument for Home Assistant · by Antarikfox**
 
-[Русская документация](README.ru.md) · Version 2.8.0 · Dashboard card
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://github.com/hacs/default/pull/15118) · [![Latest release](https://img.shields.io/github/v/release/Antarikfox/antarikfox-forest-climate-card)](https://github.com/Antarikfox/antarikfox-forest-climate-card/releases/latest)
+
+[Русская документация](README.ru.md) · Dashboard card
 
 FOREST CLIMATE turns real room temperature and humidity readings into a mechanical, forest-themed instrument. A transparent background lets the card blend into your dashboard. The entire card, including the WebP artwork, is bundled in one JavaScript file: no separate images, fonts, CDN or build step required.
 
@@ -24,16 +26,16 @@ The preview above shows simulated sensor values. In Home Assistant, the card rea
 
 Condensation is a decorative humidity warning, not a measurement of actual condensation. The comfort indicator uses configurable thresholds, not a clinical air-quality assessment.
 
-## Installation with HACS (custom repository)
+## Installation with HACS
 
-1. Open HACS, select **Custom repositories** from the menu.
-2. Add the URL of this GitHub repository and select the **Dashboard** category (called Plugin in older terminology).
-3. Download **FOREST CLIMATE** and refresh the dashboard. HACS normally adds the JavaScript resource automatically.
-4. Edit your dashboard and add the **FOREST CLIMATE · by Antarikfox** custom card. Select your temperature and humidity entities in the visual editor.
+1. Open **HACS** in Home Assistant and search for **FOREST CLIMATE**.
+2. Select the card and click **Download**. Refresh the dashboard when prompted.
+3. Edit your dashboard, add **FOREST CLIMATE · by Antarikfox**, and select your temperature and humidity entities in the visual editor.
+
+The card has been accepted into the HACS default catalog. No custom repository is needed. If it is not yet visible, allow HACS to refresh its catalog.
 
 If the resource is not registered automatically, add `/hacsfiles/antarikfox-forest-climate-card/antarikfox-forest-climate-card.js` as a JavaScript module (assuming the repository is named `antarikfox-forest-climate-card`).
 
-This repository is prepared for HACS custom-repository installation. Availability in the default catalog requires separate submission and approval.
 
 ## Manual installation
 
