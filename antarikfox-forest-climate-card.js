@@ -1,6 +1,6 @@
 /*
  * FOREST CLIMATE · Home Assistant Lovelace custom card
- * by Antarikfox · v2.8.0
+ * by Antarikfox · v2.8.1
  * All raster graphics embedded as WebP (including alpha); no separate assets required.
  * Works with Home Assistant hass.states; no network calls except optional HA history.
  * Based on the sensor-state, thresholds and entity-editor ideas of BIOMOSS v1.0.1.
