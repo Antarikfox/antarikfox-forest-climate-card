@@ -4,13 +4,19 @@
 
 **Живой лесной климатический прибор для Home Assistant · by Antarikfox**
 
-[English documentation](README.md) · Версия 2.8.0
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://github.com/hacs/default/pull/15118) · [![Latest release](https://img.shields.io/github/v/release/Antarikfox/antarikfox-forest-climate-card)](https://github.com/Antarikfox/antarikfox-forest-climate-card/releases/latest)
+
+[English documentation](README.md)
 
 Карточка отображает температуру, влажность и опционально CO₂. Прозрачный корпус, динамические шкалы, пыльца, конденсат, индикатор комфорта и семь языков. Все растровые изображения WebP встроены в JS. Внешняя графика и интернет для отображения прибора не требуются. На изображении выше показаны тестовые значения.
 
 ## Установка через HACS
 
-В HACS открой меню «Пользовательские репозитории», добавь URL этого репозитория, выбери тип Dashboard («Панель управления»), установи FOREST CLIMATE и обнови страницу. Затем добавь карточку на панель и выбери датчики через визуальный редактор. Для установки из основного каталога потребуется отдельное одобрение HACS.
+1. Открой **HACS** в Home Assistant и найди **FOREST CLIMATE** через поиск.
+2. Выбери карточку, нажми «Скачать» и обнови страницу при необходимости.
+3. Добавь **FOREST CLIMATE · by Antarikfox** на панель управления и выбери датчики температуры и влажности через визуальный редактор.
+
+Карточка принята в основной каталог HACS. Добавлять пользовательский репозиторий не нужно. Если карточка пока не появилась в поиске, дождись обновления каталога HACS.
 
 ## Ручная установка
 
