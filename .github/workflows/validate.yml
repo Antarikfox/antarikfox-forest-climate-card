@@ -21,7 +21,7 @@ jobs:
         with:
           category: plugin
 
-  release-v280:
+  release-v281:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
@@ -29,16 +29,16 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Publish first release if missing
+      - name: Publish GLOBAL RELEASE if missing
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v2.8.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Release v2.8.0 already exists."
+          if gh release view v2.8.1 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release v2.8.1 already exists."
             exit 0
           fi
-          gh release create v2.8.0 antarikfox-forest-climate-card.js \
+          gh release create v2.8.1 antarikfox-forest-climate-card.js \
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
-            --title "FOREST CLIMATE v2.8.0" \
-            --notes "First public release. Embedded WebP artwork, animated climate indicators, condensation and pollen effects, seven languages, optional history and a compact default dashboard view. By Antarikfox."
+            --title "FOREST CLIMATE v2.8.1 GLOBAL RELEASE" \
+            --notes "Accepted into the HACS default catalog (PR #15118). Install directly through HACS search. Updated English and Russian documentation and HACS badges. No functional changes to the card; existing configurations remain compatible. By Antarikfox."
